@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberPrank 👾</title>
+<style>
+body {
+  background: #080b18;
+  color: #00ffcc;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px 15px;
+}
+.card {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  border: 1px solid #00ffcc;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #00ffcc44;
+}
+h1 { color: #00ffcc; }
+button {
+  background: #00ffcc;
+  color: #080b18;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+#timer { font-size: 55px; margin: 25px; }
+#result { color: white; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>👾 CYBER PRANK</h1>
+  <p>هل أنت مستعد للمفاجأة؟</p>
+  <div id="timer">10</div>
+  <button id="start">ابدأ المفاجأة 😈</button>
+  <p id="result"></p>
+</div>
+
+<script>
+const start = document.getElementById("start");
+const timer = document.getElementById("timer");
+const result = document.getElementById("result");
+
+start.onclick = () => {
+  let count = 10;
+  start.disabled = true;
+  result.textContent = "جارٍ تجهيز المفاجأة...";
+  timer.textContent = count;
+
+  const interval = setInterval(() => {
+    count--;
+    timer.textContent = count;
+
+    if (count <= 0) {
+      clearInterval(interval);
+      timer.textContent = "😂";
+      result.textContent =
+        "مبروك! لقد وقعت في مقلب CyberPrank! 👾";
+      start.disabled = false;
+      start.textContent = "أعد المقلب";
+    }
+  }, 1000);
+};
+</script>
+</body>
+</html>
